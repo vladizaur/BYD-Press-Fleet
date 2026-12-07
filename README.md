@@ -22,6 +22,13 @@ Web app for the PR press-car pool, laid out like the original Excel calendar.
 
 Settings → Team → name, email, role and a temporary password → **Add person**. Send them the link and the password; they can change it from the menu at the top right. (The login is created by the `manage-members` Supabase Edge Function, which only admins can call.)
 
+## Setting up a Supabase project from scratch
+
+1. Run the migrations in `supabase/migrations/` in order (core schema first, then fleet status).
+2. Deploy `supabase/functions/manage-members` as an Edge Function named `manage-members`.
+3. Create the first admin's login (Authentication → Users → Add user, auto-confirm) and add a matching row to `fleet_members` with role `admin`. Everyone else is added from Settings → Team.
+4. Put the project URL and its anon key in `config.js`.
+
 ## Local preview
 
 `python -m http.server 8765` in this folder, then open `http://localhost:8765/`.
